@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ce qui rugit en vous — Manifeste AnimALL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FAF7F2;
+            --dark: #2C2416;
+            --green: #3D5A3E;
+            --terracotta: #9E3A1A;
+            --sand: #EDE4D0;
+            --sand-dark: #D9CCAF;
+            --text-light: #6B5D4F;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250,247,242,0.95);
+            border-bottom: 1px solid var(--sand-dark);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        nav .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        nav a.retour {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a.retour:hover { color: var(--terracotta); }
+
+        /* HEADER */
+        .header {
+            padding: 10rem 2rem 3rem;
+            max-width: 720px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--sand-dark);
+        }
+
+        .eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            color: var(--dark);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .header .intro {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* CORPS */
+        .corps {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            color: var(--dark);
+            margin: 4rem 0 1.5rem;
+        }
+
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--dark);
+            margin: 2.5rem 0 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.95;
+            margin-bottom: 1.3rem;
+        }
+
+        p:last-child { margin-bottom: 0; }
+
+        em {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+            color: var(--dark);
+            font-style: italic;
+        }
+
+        strong { color: var(--dark); font-weight: 500; }
+
+        /* RECIT */
+        .recit {
+            background: var(--sand);
+            border-left: 3px solid var(--terracotta);
+            padding: 2rem;
+            border-radius: 0 3px 3px 0;
+            margin: 2rem 0;
+        }
+
+        .recit p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* CONVICTIONS */
+        .conviction {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--sand-dark);
+        }
+
+        .conviction:last-of-type { border-bottom: none; }
+
+        .conviction .titre {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        /* DIFFERENCIATEURS */
+        .differenciateur {
+            padding: 1.8rem 0;
+            border-bottom: 1px solid var(--sand-dark);
+        }
+
+        .differenciateur:last-of-type { border-bottom: none; }
+
+        .differenciateur .verbe {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--terracotta);
+            display: block;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* TEMOIGNAGES */
+        .temoignages {
+            background: var(--sand);
+            padding: 2rem;
+            border-radius: 3px;
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .temoignages p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--dark);
+            padding-left: 1.2rem;
+            border-left: 2px solid var(--terracotta);
+            margin-bottom: 0;
+        }
+
+        /* INVITATION */
+        .invitation {
+            background: var(--green);
+            padding: 3rem;
+            border-radius: 3px;
+            margin: 2rem 0;
+        }
+
+        .invitation p { color: rgba(237,228,208,0.8); }
+        .invitation strong { color: #EDE4D0; }
+
+        .invitation-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #EDE4D0;
+            border-left: 3px solid rgba(237,228,208,0.4);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            line-height: 1.6;
+        }
+
+        /* WEBINAIRE BULLET */
+        .webinaire-bullet {
+            background: var(--sand);
+            padding: 2rem;
+            border-radius: 3px;
+            margin: 2rem 0;
+            border-left: 3px solid var(--green);
+        }
+
+        .webinaire-bullet p {
+            color: var(--dark);
+            margin-bottom: 0;
+        }
+
+        /* SEPARATEUR */
+        hr {
+            border: none;
+            border-top: 1px solid var(--sand-dark);
+            margin: 4rem 0;
+        }
+
+        /* OFFRES */
+        .offres-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .offre-bloc {
+            background: var(--sand);
+            padding: 2rem;
+            border-radius: 3px;
+        }
+
+        .offre-bloc h3 { margin-top: 0; }
+
+        .offre-bloc p { font-size: 0.9rem; }
+
+        /* BOUTONS */
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 1.8rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.2s;
+            margin-top: 1.5rem;
+        }
+
+        .btn-dark { background: var(--dark); color: var(--bg); }
+        .btn-dark:hover { background: var(--green); }
+        .btn-terra { background: var(--terracotta); color: white; }
+        .btn-terra:hover { background: #7E2A10; }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--sand-dark);
+        }
+
+        footer p { font-size: 0.75rem; color: var(--text-light); }
+        footer a { color: inherit; }
+
+        @media (max-width: 600px) {
+            .offres-grid { grid-template-columns: 1fr; }
+            .invitation { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">AnimALL</a>
+    <a href="index.html" class="retour">← Retour</a>
+</nav>
+
+<div class="header">
+    <span class="eyebrow">Manifeste</span>
+    <h1>Ce qui rugit<br>en vous</h1>
+    <p class="intro">Ce manifeste est un appel à plonger dans ce qui rugit en vous — ce qui clapit, coasse, siffle, grogne, chante pour vous ramener à vous. Aucun outil extérieur ne fera ce chemin à votre place. Ce qui transforme vient de l'intérieur.</p>
+</div>
+
+<div class="corps">
+
+    <h2>L'engrenage</h2>
+
+    <p>45% des salariés se déclarent en détresse psychologique et 32% de la population en burn-out.</p>
+    <p>C'est dramatique — et profondément paradoxal. Car la majorité d'entre nous veut contribuer, créer, se réaliser.</p>
+    <p>Comment on en est arrivés là ?</p>
+    <p>Quelque chose qu'on m'a partagé un jour, et qui dit mieux que je ne saurais :</p>
+
+    <div class="recit">
+        <p>« Quand on arrive à l'école, du peu que je m'en souvienne, on m'a rapidement demandé d'avoir un maximum de gommettes, d'avoir un maximum de petites images, puis d'avoir les meilleures notes possibles sur 20, puis d'avoir la meilleure mention au bac, puis de rentrer dans la meilleure école possible. Je n'ai pas eu le choix. On m'a rapidement fait rentrer dans un système de performance, et j'y ai pris goût. Et on m'a expliqué que si je n'étais pas performant, d'une certaine manière, je prenais un gros risque de mourir. Mourir parce que je n'aurais pas de métier. Mourir parce que je ne serais pas applaudi par mes pairs. Mourir parce que je ne ferais pas la fierté de mes parents. Donc, un : je n'ai pas eu le choix. Deux : j'y ai pris goût. Trois : c'est devenu un moteur. Et je suis sûr que je ne suis pas le seul. »</p>
+    </div>
+
+    <p>Un système de performance qu'on a intériorisé sans l'avoir conscientisé. Un engrenage dont on ne sait pas comment en sortir.</p>
+
+    <h2>Le bruit</h2>
+
+    <div class="recit">
+        <p>Je déjeune avec une amie que je n'ai pas vue depuis des semaines. Je souris, je réponds — mais je ne suis pas là. Dans ma tête, je suis encore coincée dans la réunion du matin, à ruminer des phrases que j'aurais aimé dire. Mon corps, lui, serre les mâchoires d'un conflit terminé depuis des heures.</p>
+    </div>
+
+    <p>Je suis dans mon bruit mental. Ce bruit m'empêche d'accéder à ma présence.</p>
+    <p>Une fractale mentale qui a pris le contrôle. Le même motif — le problème, la tension, la recherche de solution — qui se réplique dans tous les espaces de la vie.</p>
+    <p>Et ce bruit a un coût : il coupe l'accès au calme, il amplifie les tensions. Dans ce vacarme intérieur, on n'arrive plus à distinguer ce qui compte vraiment de ce que l'inquiétude fabrique toute seule. Et le plus souvent, on ne s'en rend même pas compte.</p>
+
+    <h2>L'étouffement</h2>
+
+    <p>L'injonction est permanente : paraître compétent, maîtrisé, solide — en toutes circonstances. Gérer, produire, corriger, performer. Et elle a un effet qu'on ne voit pas : elle occupe tout l'espace.</p>
+    <p>Dans cet espace saturé, les signaux du corps n'ont plus de place. La fatigue, le besoin de ralentir, le plaisir simple, <strong>le "stop" intérieur</strong> — tout est étouffé. Pas supprimé. <strong>Étouffé</strong>. Impossible de ralentir, parce qu'on ne peut plus entendre qu'on en a besoin.</p>
+    <p>On s'est progressivement coupés de ce qui régulait naturellement ce bruit : la nature. L'air, le vent, le fait de marcher, de sentir quelque chose sous les pieds. Ces contacts sortent le mental de sa boucle. Sans eux : <strong>il n'y a plus de soupape.</strong></p>
+    <p>On est pressurisés de partout. Par le haut : les injonctions, le regard des autres. Par le bas : les peurs, notre propre contrôle interne. Un dirigeant me dit un jour, quand je propose d'emmener ses équipes travailler dehors : <em>« Tu peux les sortir, mais il faut que ce soit productif. On n'enlève pas les chaussures. On ne fait pas de câlins aux arbres. »</em></p>
+    <p>On se pense depuis la tête. Mais rarement on l'habite.</p>
+    <p>Maintenant : sentez vos pieds sur le sol. Le poids du corps sur le siège. La mâchoire — serrée ou relâchée ? Ce n'est pas une digression. <strong>C'est exactement le sujet.</strong></p>
+
+    <h2>L'étouffement de soi</h2>
+
+    <p><strong>Nous avons appris à contrôler</strong> parce que l'on croit que si on contrôle nos émotions, l'image que l'on renvoie, notre spontanéité, les autres, alors rien de grave ne peut arriver.</p>
+    <p>Mais plus on contrôle, plus on s'étouffe de l'intérieur et plus on s'éloigne de soi.</p>
+
+    <div class="recit">
+        <p>Je me souviens d'une cliente en burn-out que j'accompagnais en marchant. Elle s'est arrêtée et s'est écriée : « J'ai 40 ans et je me sens déconnectée — comme régulièrement absente. » Puis, après un silence, d'ajouter : « Est-ce que je peux crier ? »</p>
+    </div>
+
+    <p><strong>Sa question m'a traversée : on en est là à demander la permission d'exister ?</strong></p>
+    <p>Ce n'est plus de la fatigue. <strong>C'est l'étouffement de soi</strong>. Le bruit mental a tellement occupé l'espace que le signal propre — ce qui nous appartient vraiment, ce qui nous est essentiel — n'est plus audible. On s'est laissé comprimer jusqu'à ne plus accéder à sa propre voix intérieure.</p>
+    <p>Et on ne sait plus comment revenir. Tout est flou, tout s'emballe. Alors on tient. On lâche un peu le week-end. On attend les vacances. On remet à plus tard ce retour à soi qu'on ne sait même plus comment amorcer.</p>
+    <p>C'est là le vrai diagnostic. Pas le burn-out comme étiquette. <strong>L'étouffement de soi comme processus — lent, invisible, qui se poursuit bien après l'épuisement physique.</strong></p>
+
+    <h2>D'où je parle</h2>
+
+    <p>J'ai moi-même fait partie de ces 45%, puis de ces 32%. Vingt ans en entreprise. Des succès visibles. Arrivée en indépendante, j'ai répété mes mécanismes : l'environnement avait changé, pas mes mécanismes intérieurs.</p>
+    <p>Ce qui m'a fait basculer, c'est le moment où j'ai commencé à écouter ce qui rugissait en moi. À ne plus en avoir peur. Et surtout : à cesser de m'y identifier, pour ouvrir de nouvelles voies bien plus vitales.</p>
+    <p>Ce qui rugissait avait une forme. Animale. Plusieurs formes, en fait — toute une ménagerie intérieure que j'ai reconnue, puis apprivoisée. C'est cette rencontre qui a tout changé.</p>
+    <p>C'est de cette expérience que naît ce manifeste. Et que naît AnimAll.</p>
+
+    <h2>Ce n'est pas pour tout le monde</h2>
+
+    <p>Ce n'est pas pour vous si vous cherchez une méthode de plus.<br>
+    Ce n'est pas pour vous si vous êtes encore dans la performance et cherchez à mieux tenir. Ce travail ne sert pas à rester dans la roue.</p>
+    <p>C'est pour vous si vous êtes sorti·e d'un environnement qui vous épuisait, ou en train d'en sortir. Arrêt, sabbatique, démission, mise en pause, peu importe la forme. Si vous avez déjà fait un bout de chemin, goûté un premier moment de libération, et que vous savez surtout une chose : <strong>vous ne voulez pas repartir comme avant.</strong></p>
+    <p>Si quelque chose gronde encore en dessous, et que vous voulez utiliser ce temps pour poser des bases nouvelles. Qui vous appartiennent vraiment.</p>
+
+    <h2>Ce qu'AnimAll apporte en plus</h2>
+
+    <p>Nous sommes plusieurs voix à l'intérieur. Plusieurs parts. Parfois contradictoires, parfois en guerre ouverte. Nous avons appris à en museler certaines, à en exiler d'autres, à tenir la façade pendant que ça gronde en dessous. Mais combattre une part ne la fait pas disparaître — au contraire, ça l'alimente. Et elle finit par exploser au moment le moins opportun, de la façon la plus incontrôlable.</p>
+    <p>AnimAll, c'est la rencontre avec ces voix. Sous forme animale. Pas pour les contrôler — pour les reconnaître comme ressource.</p>
+    <p>Trois choses distinguent AnimAll des approches que vous connaissez peut-être déjà.</p>
+
+    <div class="differenciateur">
+        <span class="verbe">L'animal défige.</span>
+        <p>Là où la tête tourne, où le mental analyse, où l'on s'évalue depuis sa cognition, la figure animale propose autre chose : un imaginaire qui s'ancre dans le corps. Respirer différemment. Bouger différemment. L'énergie se remet en mouvement. Quelque chose qui était figé se défait. C'est l'expérience d'un nouvel imaginaire qui transforme.</p>
+    </div>
+
+    <div class="differenciateur">
+        <span class="verbe">La ménagerie reste.</span>
+        <p>Les autres approches sont souvent court-termistes ou cognitives : la retraite, et puis quoi ? Le livre, et après ? Le questionnaire de positionnement, le test pour mieux se connaître — des auto-évaluations très analytiques. AnimAll vous donne une ménagerie qui ne s'arrête pas. Vos animaux deviennent une représentation vivante, qui évolue avec vous. Un système qui tient sur plusieurs années, qui se régénère de l'intérieur.</p>
+    </div>
+
+    <div class="differenciateur">
+        <span class="verbe">Les ressources émergent.</span>
+        <p>Les autres approches partent de ce qui ne va pas : le burn-out, le stress, le manque, la blessure à réparer. AnimAll part de ce qui veut émerger : la ressource qui rugit, qui chante, qui se tapit en attendant qu'on la rencontre. Ça change tout : on sort allégé, l'énergie qui dormait reprend sa place.</p>
+    </div>
+
+    <h2>Ce que je crois</h2>
+
+    <div class="conviction">
+        <span class="titre">Quand quelque chose résiste, la réflexion l'alimente.</span>
+        <p>Le passage, c'est par le corps — pas par la pensée. Pas l'analyser : la traverser.</p>
+    </div>
+    <div class="conviction">
+        <span class="titre">Le problème ne disparaît pas — ce qui change, c'est qu'on cesse d'y être attaché.</span>
+        <p>Il y aura toujours des pressions, des relations toxiques, des tentatives de domination. Le vrai levier, c'est la stabilité interne. Pas les circonstances.</p>
+    </div>
+    <div class="conviction">
+        <span class="titre">Nous ne sommes pas faits pour fonctionner depuis la tête.</span>
+        <p>La présence est notre état de base, pas une compétence à acquérir. C'est la pression qui nous en a coupés — pas notre nature.</p>
+    </div>
+    <div class="conviction">
+        <span class="titre">Ce qui rugit en vous est une ressource, pas un symptôme.</span>
+        <p>Aucune part de vous n'est à éliminer. Toutes sont à apprivoiser.</p>
+    </div>
+
+    <h2>Ce que ça change</h2>
+
+    <p>Le monde n'a pas besoin de gens qui contrôlent davantage. Il a besoin de gens qui ont fait leur retour à soi. Qui savent reconnaître ce qui surgit en eux, où aller chercher ce dont ils ont besoin. Qui savent que ce qui rugit, ce qui clapit, ce qui se tapit en eux n'est pas un ennemi. Qui ont cessé de lutter contre leur propre cartographie.</p>
+    <p>Quand on fait ce chemin, quelque chose se consolide. Les ruminations ralentissent. Le motif mental qui tournait en boucle perd de sa prise — pas parce qu'on l'a combattu, mais parce qu'on n'y est plus aussi attaché. L'étouffement recule. L'énergie revient.</p>
+    <p>Il y a plus de légèreté. Moins de réactivité. Ce n'est pas spectaculaire — c'est stable. Et pour quelqu'un qui a connu plusieurs vagues d'épuisement, la stabilité vaut de l'or.</p>
+
+    <div class="temoignages">
+        <p>« Il y a un endroit en moi qui tient. Même quand tout bouge autour. Je ne savais pas que ça existait. »</p>
+        <p>« La pression monte, je ne pars plus avec. Je sais me recentrer rapidement. »</p>
+        <p>« La conversation que je portais depuis des mois, je l'ai eue. Sans me forcer, sans m'oublier dedans. »</p>
+        <p>« J'ai dit non sans me justifier. Et le soir je n'étais pas en train de ruminer. C'est nouveau. »</p>
+        <p>« Mon énergie va à ce qui compte pour moi. Plus à essayer de gérer ce que je ne peux pas contrôler. »</p>
+    </div>
+
+    <p>Et tout ce qui se construit à l'intérieur se dépose à l'extérieur. La qualité de présence change dans les relations. On est plus là — vraiment là. Moins dans le bruit, plus dans le contact. Les gens le sentent, même sans que rien ne soit dit.</p>
+    <p>Ce que je veux voir exister : une écoute profonde et légère entre les êtres. Des gens qui n'ont plus peur d'être ce qu'ils sont. Qui apportent de la douceur dans la relation — pas par effacement, mais parce qu'ils n'ont aucune idée de domination. Qui savent ne pas agir. Qui savent laisser faire.</p>
+    <p>Des gens dans la présence.</p>
+
+    <h2>L'invitation</h2>
+
+    <div class="invitation">
+        <p>Ce qui rugit en vous, clapit, coasse, siffle, grogne, chante — n'attend qu'une chose : être reconnu.</p>
+        <p>Levez-vous. Mettez cette musique : <em>Mata Verde</em> — Chancha Via Circuito. Enlevez vos chaussures, si vous le souhaitez.</p>
+        <p>Puis posez-vous cette question :</p>
+        <div class="invitation-question">Si ce que vous ressentez en ce moment avait une forme animale — quelle serait cette forme ?</div>
+        <p>Laissez venir ce qui vient. Ne filtrez pas. Ne choisissez pas l'animal que vous aimeriez être — laissez surgir celui qui est déjà là. Étrange, inattendu ? Parfait. C'est lui qu'il faut rencontrer.</p>
+        <p>Où est-il dans votre corps ? Comment bouge-t-il — lent, vif, contracté ? Le reconnaissez-vous, ou ne percevez-vous qu'une partie : une texture, un souffle, un grognement, quelques plumes ?</p>
+        <p>Il n'y a rien à réussir. Juste être présent à ce qui se présente.</p>
+        <p>Bougez comme lui. Respirez comme lui. Laissez-le prendre de la place — juste un instant.</p>
+        <p>Vous verrez : quelque chose se déplace. Une densité qui change. Une légèreté, ou au contraire un poids qui se pose enfin. Quelque chose qui attendait — peut-être depuis très longtemps.</p>
+        <p><strong>Nous n'avons rien à fabriquer. Ce qui rugit existe déjà en vous. Le chemin, c'est de le rencontrer — et d'arrêter de fuir ce qu'il a à vous dire.</strong></p>
+    </div>
+
+    <hr>
+
+    <h2>Si vous souhaitez aller plus loin — AnimAll</h2>
+
+    <p>J'ai construit un parcours pour celles et ceux qui veulent installer ça pour de vrai. Plusieurs mois, plusieurs séances, un système intérieur qui prend racine. Il s'appelle AnimAll.</p>
+    <p>AnimAll commence par poser une vision : reconnaître ce qui vous est essentiel, désencombrer ce qui ne vous appartient pas vraiment. Sur cette vision, le travail se déploie dans le langage des animaux intérieurs. Ces énergies qui dorment en vous, et qui ont juste besoin de prendre leur place. Vous les rencontrez. Vous apprenez à les convoquer. Vous les apprivoisez. Progressivement, vous reconnaissez un système de navigation intérieure qui vous appartient. Un mode d'emploi qui ancre votre vision.</p>
+
+    <p>Le parcours est structuré en deux modules. Le Module 2 est optionnel, choisi à la fin du Module 1.</p>
+
+    <div class="offres-grid">
+        <div class="offre-bloc">
+            <h3>Module 1 — 2 mois, 700 €</h3>
+            <p><strong>Faire émerger votre ménagerie.</strong> Une séance individuelle d'ouverture pour poser votre vision, et 4 séances collectives en visio pour faire émerger vos animaux intérieurs. À la fin, vous avez votre cartographie : 3 à 5 animaux identifiés. Quelque chose de fini, qui vous appartient.</p>
+            <a href="mailto:catherinebordaneil.coachpro@gmail.com?subject=RDV découverte — AnimAll Module 1" class="btn btn-dark">RDV découverte gratuit</a>
+        </div>
+        <div class="offre-bloc">
+            <h3>Module 2 — 4 mois, 1 400 € <em style="font-size:0.9rem;">(optionnel)</em></h3>
+            <p><strong>Apprivoiser, réorienter, intégrer.</strong> Pour celles et ceux qui veulent que la cartographie devienne navigation. 8 séances collectives + 6 séances individuelles à la demande + pratiques quotidiennes. Le système de navigation intérieure installé, dans votre vraie vie. Présenté dès le départ, choisi à la fin du Module 1.</p>
+            <a href="mailto:catherinebordaneil.coachpro@gmail.com?subject=RDV découverte — AnimAll parcours complet" class="btn btn-terra">RDV découverte gratuit</a>
+        </div>
+    </div>
+
+    <p style="margin-top:2rem; text-align:center; font-size:0.95rem;"><strong>Parcours complet (Module 1 + Module 2) : 2 100 € sur 6 mois.</strong></p>
+
+    <div class="webinaire-bullet">
+        <p><strong>Le premier pas, c'est le webinaire atelier <em>Lâcher pour atterrir</em> — 1h en visio, gratuit.</strong> 20 minutes de récit. 40 minutes d'expérience à vivre en direct. Le modèle du vortex. Quatre gestes : relâcher, se désidentifier, convoquer un animal, recadrer par la vision. Un espace pour sentir si ce chemin est le vôtre.</p>
+    </div>
+
+    <p style="text-align:center; font-size:0.95rem;">Si l'envie d'aller plus loin se confirme, un RDV découverte de 30 minutes vous est proposé à la suite.</p>
+
+</div>
+
+<footer>
+    <p>© 2026 Catherine Bordaneil · AnimALL · <a href="mailto:catherinebordaneil.coachpro@gmail.com">catherinebordaneil.coachpro@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
